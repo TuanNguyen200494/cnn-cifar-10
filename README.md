@@ -74,7 +74,7 @@ Val/test tính trên model ở epoch có val_loss thấp nhất. Val là 10,000 
 | C | + Conv thứ 3 | 356,810 | 6 | 27 | 79.3% | 0.609 | 79.6% | 0.612 |
 | D | + BatchNorm | 356,258 | 6 | 10 | 78.9% | 0.594 | 78.3% | 0.616 |
 | D | BatchNorm, tăng patience | 356,258 | 10 | 28 | 82.6% | 0.511 | 81.7% | 0.532 |
-| E | + Dropout(0.1) | 357,258 | 15 | 62 | 84.8% | 0.465 | (chưa ghi) | (chưa ghi) |
+| E | + Dropout(0.1) | 357,258 | 15 | 62 | 84.8% | 0.465 | 84.4% | 0.481 |
 
 Nhận xét chính:
 - A overfit nhanh: train_loss giảm mạnh, val_loss tăng lại sau epoch 7.
