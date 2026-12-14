@@ -16,6 +16,6 @@ test_model.load_state_dict(state_dict)
 train_loader, _, test_loader = get_dataloadersV2(False)
 loss_fn = nn.CrossEntropyLoss()
 
-test_metric = evaluate_loader(test_model, train_loader, loss_fn)
+test_metric = evaluate_loader(test_model, test_loader, loss_fn)
 
 print(test_metric)
