@@ -7,6 +7,8 @@ Mục tiêu không phải đạt độ chính xác cao nhất:
 - Viết code dạng module trong VS Code thay vì notebook, tách rõ chức năng.
 - Đọc diễn biến train/val/test, giải thích nguyên nhân và đề xuất cách cải thiện.
 
+[Báo cáo CNN CIFAR-10](docs/bao-cao-cnn-cifar10.docx).
+
 ## Lộ trình
 
 1. Dựng cấu trúc dự án và model CNN baseline.
@@ -51,6 +53,7 @@ python -m src.train             # train CNN, lưu outputs/<MODEL_NAME>
 python -m src.evaluate          # đánh giá model đã lưu
 python -m src.extract_feature   # tạo data/features/features.npz từ CNN đã train
 python -m src.ml_logistic       # Logistic Regression trên đặc trưng CNN
+python -m src.ml_knn            # KNN trên đặc trưng CNN
 ```
 
 Cấu hình (tên model, augmentation, epochs, patience, ...) chỉnh trong `src/config.py`.
@@ -83,7 +86,7 @@ Nhận xét chính:
 - BatchNorm (D) làm train_loss hội tụ nhanh gấp đôi; patience 6 dừng quá sớm, tăng lên 10 cho test acc 81.7%.
 - Dropout (E) giảm overfit, cho phép train lâu hơn, val_loss tốt nhất 0.465.
 
-Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: file báo cáo `.docx` trong repo.
+Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: [Báo cáo CNN CIFAR-10](docs/bao-cao-cnn-cifar10.docx).
 
 ## Machine Learning trên đặc trưng CNN
 
@@ -92,9 +95,11 @@ Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: 
 | Model | Cấu hình chọn | Train acc | Val acc | Test acc |
 |---|---|---|---|---|
 | Logistic Regression | StandardScaler + LR, alpha = 1 (chọn theo val) | 92.8% | 85.5% | 84.8% |
+| KNN | n_neighbor:31 + weights:distance + n_job = -1 (chọn theo val) | 100% | 83.3% | 83.15% |
 
 Ghi chú: model ML được train trên đặc trưng của chính ảnh mà CNN đã học, nên train acc cao hơn thực tế; chọn siêu tham số theo val, test chỉ dùng một lần cuối.
+Ghi chú: Bộ param của KNN sử dụng với n_neighbors = [1, 3, 5, 7, 9, 11, 13, 15, 17, 31, 51], thời gian hoàn thành traing cho bộ dữ liệu 40000 ảnh là 42.55s, thời gian cho test là 0.39s
 
 ## Hướng tiếp theo
 
-- KNN, SVM, Decision Tree, Random Forest, Gradient Boosting trên cùng `features.npz`; mỗi model một nhánh git và một pull request.
+- SVM, Decision Tree, Random Forest, Gradient Boosting trên cùng `features.npz`; mỗi model một nhánh git và một pull request.
