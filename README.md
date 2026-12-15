@@ -31,6 +31,7 @@ cnn-cifar-10/
 │   ├── evaluate.py         # nạp trọng số đã lưu và đánh giá
 │   ├── extract_feature.py  # lấy đầu ra lớp Linear(·,128)+ReLU của CNN, lưu features.npz
 │   └── ml_logistic.py      # StandardScaler + LogisticRegression, chọn alpha theo val
+│   └── ml_knn.py           # n_neighbors + weights, chọn alpha theo val
 └── requirements.txt
 ```
 
@@ -86,8 +87,7 @@ Nhận xét chính:
 - BatchNorm (D) làm train_loss hội tụ nhanh gấp đôi; patience 6 dừng quá sớm, tăng lên 10 cho test acc 81.7%.
 - Dropout (E) giảm overfit, cho phép train lâu hơn, val_loss tốt nhất 0.465.
 
-Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: [Báo cáo CNN CIFAR-10](docs/bao-cao-cnn-cifar10.docx).
-
+Chi tiết từng epoch: `experiments/history_*.csv`.
 ## Machine Learning trên đặc trưng CNN
 
 Đầu vào: vector 128 chiều sau `Linear(2048, 128) + ReLU` của model E, trích bằng `extract_feature.py` (không dùng augmentation khi trích).
@@ -95,10 +95,11 @@ Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: 
 | Model | Cấu hình chọn | Train acc | Val acc | Test acc |
 |---|---|---|---|---|
 | Logistic Regression | StandardScaler + LR, alpha = 1 (chọn theo val) | 92.8% | 85.5% | 84.8% |
-| KNN | n_neighbor:31 + weights:distance + n_job = -1 (chọn theo val) | 100% | 83.3% | 83.15% |
+| KNN | n_neighbor:31 + weights:distance + n_job = -1 (chọn theo val) | 100%(*) | 83.8% | 83.15% |
 
 Ghi chú: model ML được train trên đặc trưng của chính ảnh mà CNN đã học, nên train acc cao hơn thực tế; chọn siêu tham số theo val, test chỉ dùng một lần cuối.
-Ghi chú: Bộ param của KNN sử dụng với n_neighbors = [1, 3, 5, 7, 9, 11, 13, 15, 17, 31, 51], thời gian hoàn thành traing cho bộ dữ liệu 40000 ảnh là 42.55s, thời gian cho test là 0.39s
+Ghi chú: Bộ param của KNN sử dụng với n_neighbors = [1, 3, 5, 7, 9, 11, 13, 15, 17, 31, 51], thời gian dò 22 tổ hợp của n_neighbors và weights cho bộ dữ liệu 40000 ảnh là 42.55s, predict 10000 ảnh test mất 0.39s
+(*) : với weights = distance, mỗi ảnh train điểm gần nhát là chính nó, nên train_accuracy = 100%, thông số này không dùng để đánh giá mô hình
 
 ## Hướng tiếp theo
 
