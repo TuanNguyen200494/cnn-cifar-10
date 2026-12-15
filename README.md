@@ -7,6 +7,8 @@ Mục tiêu không phải đạt độ chính xác cao nhất:
 - Viết code dạng module trong VS Code thay vì notebook, tách rõ chức năng.
 - Đọc diễn biến train/val/test, giải thích nguyên nhân và đề xuất cách cải thiện.
 
+[Báo cáo CNN CIFAR-10](docs/bao-cao-cnn-cifar10.docx).
+
 ## Lộ trình
 
 1. Dựng cấu trúc dự án và model CNN baseline.
@@ -83,7 +85,7 @@ Nhận xét chính:
 - BatchNorm (D) làm train_loss hội tụ nhanh gấp đôi; patience 6 dừng quá sớm, tăng lên 10 cho test acc 81.7%.
 - Dropout (E) giảm overfit, cho phép train lâu hơn, val_loss tốt nhất 0.465.
 
-Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: file báo cáo `.docx` trong repo.
+Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: [Báo cáo CNN CIFAR-10](docs/bao-cao-cnn-cifar10.docx).
 
 ## Machine Learning trên đặc trưng CNN
 
@@ -92,6 +94,7 @@ Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: 
 | Model | Cấu hình chọn | Train acc | Val acc | Test acc |
 |---|---|---|---|---|
 | Logistic Regression | StandardScaler + LR, alpha = 1 (chọn theo val) | 92.8% | 85.5% | 84.8% |
+| KNN | (đang thực hiện) | (đang thực hiện) | (đang thực hiện) | (đang thực hiện) | (đang thực hiện) |
 
 Ghi chú: model ML được train trên đặc trưng của chính ảnh mà CNN đã học, nên train acc cao hơn thực tế; chọn siêu tham số theo val, test chỉ dùng một lần cuối.
 
