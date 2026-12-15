@@ -11,11 +11,7 @@ from time import perf_counter
 
 import joblib
 
-
-
 def main():
-    pass
-    # get feature from data/features
     feature_path = config.FEATURE_DIR / config.FEATURE_FILENAME
     assert feature_path.exists(), "Feature file không tồn tại"
     data = np.load(feature_path)
@@ -72,15 +68,6 @@ def main():
     best_idx = np.argmax(probs, axis=1)
     test_acc = accuracy_score(y_test, best_idx)
     print(f"Test Accuracy: {test_acc} || TIME DURING TEST : {time_test_end - time_test_start}")
-
-    
-
-        
-        
- 
-
-
-    
 
 if __name__ == "__main__":
     main()
