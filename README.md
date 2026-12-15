@@ -53,6 +53,7 @@ python -m src.train             # train CNN, lưu outputs/<MODEL_NAME>
 python -m src.evaluate          # đánh giá model đã lưu
 python -m src.extract_feature   # tạo data/features/features.npz từ CNN đã train
 python -m src.ml_logistic       # Logistic Regression trên đặc trưng CNN
+python -m src.ml_knn            # KNN trên đặc trưng CNN
 ```
 
 Cấu hình (tên model, augmentation, epochs, patience, ...) chỉnh trong `src/config.py`.
