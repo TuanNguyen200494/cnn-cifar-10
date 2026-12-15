@@ -94,10 +94,11 @@ Chi tiết từng epoch: `experiments/history_*.csv`. Phân tích đầy đủ: 
 | Model | Cấu hình chọn | Train acc | Val acc | Test acc |
 |---|---|---|---|---|
 | Logistic Regression | StandardScaler + LR, alpha = 1 (chọn theo val) | 92.8% | 85.5% | 84.8% |
-| KNN | (đang thực hiện) | (đang thực hiện) | (đang thực hiện) | (đang thực hiện) | (đang thực hiện) |
+| KNN | n_neighbor:31 + weights:distance + n_job = -1 (chọn theo val) | 100% | 83.3% | 83.15% |
 
 Ghi chú: model ML được train trên đặc trưng của chính ảnh mà CNN đã học, nên train acc cao hơn thực tế; chọn siêu tham số theo val, test chỉ dùng một lần cuối.
+Ghi chú: Bộ param của KNN sử dụng với n_neighbors = [1, 3, 5, 7, 9, 11, 13, 15, 17, 31, 51], thời gian hoàn thành traing cho bộ dữ liệu 40000 ảnh là 42.55s, thời gian cho test là 0.39s
 
 ## Hướng tiếp theo
 
-- KNN, SVM, Decision Tree, Random Forest, Gradient Boosting trên cùng `features.npz`; mỗi model một nhánh git và một pull request.
+- SVM, Decision Tree, Random Forest, Gradient Boosting trên cùng `features.npz`; mỗi model một nhánh git và một pull request.
