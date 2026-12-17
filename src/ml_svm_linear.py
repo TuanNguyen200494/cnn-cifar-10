@@ -49,7 +49,7 @@ def main():
             best_val_acc = val_acc
             joblib.dump(pipe,config.ML_SVM_LINEAR_PATH)
         
-        print(f"C param: {grid_param[i]["C"]} || train_acc: {train_acc} || val_acc: {val_acc} || train_time: {train_end - train_start} || n_iter_ : {n_iter}")
+        print(f"C param: {grid_param[i]['C']} || train_acc: {train_acc} || val_acc: {val_acc} || train_time: {train_end - train_start} || n_iter_ : {n_iter}")
     
     #load best model
     svmlin_best_model = joblib.load(config.ML_SVM_LINEAR_PATH)
