@@ -30,8 +30,8 @@ cnn-cifar-10/
 │   ├── train.py            # vòng training, early stopping theo val_loss, lưu trọng số tốt nhất, chạy test 1 lần
 │   ├── evaluate.py         # nạp trọng số đã lưu và đánh giá
 │   ├── extract_feature.py  # lấy đầu ra lớp Linear(·,128)+ReLU của CNN, lưu features.npz
-│   └── ml_logistic.py      # StandardScaler + LogisticRegression, chọn alpha theo val
-│   └── ml_knn.py           # n_neighbors + weights, chọn alpha theo val
+│   ├──  ml_logistic.py      # StandardScaler + LogisticRegression, chọn alpha theo val
+│   ├──  ml_knn.py           # n_neighbors + weights, chọn n_neighbors và weights theo val
 └── requirements.txt
 ```
 
@@ -55,6 +55,7 @@ python -m src.evaluate          # đánh giá model đã lưu
 python -m src.extract_feature   # tạo data/features/features.npz từ CNN đã train
 python -m src.ml_logistic       # Logistic Regression trên đặc trưng CNN
 python -m src.ml_knn            # KNN trên đặc trưng CNN
+python -m src.ml_svm_linear     # SVM kernel LinearSVC trên đặc trưng CNN
 ```
 
 Cấu hình (tên model, augmentation, epochs, patience, ...) chỉnh trong `src/config.py`.
@@ -88,6 +89,7 @@ Nhận xét chính:
 - Dropout (E) giảm overfit, cho phép train lâu hơn, val_loss tốt nhất 0.465.
 
 Chi tiết từng epoch: `experiments/history_*.csv`.
+
 ## Machine Learning trên đặc trưng CNN
 
 Đầu vào: vector 128 chiều sau `Linear(2048, 128) + ReLU` của model E, trích bằng `extract_feature.py` (không dùng augmentation khi trích).
@@ -96,11 +98,14 @@ Chi tiết từng epoch: `experiments/history_*.csv`.
 |---|---|---|---|---|
 | Logistic Regression | StandardScaler + LR, alpha = 1 (chọn theo val) | 92.8% | 85.5% | 84.8% |
 | KNN | n_neighbor:31 + weights:distance + n_job = -1 (chọn theo val) | 100%(*) | 83.8% | 83.15% |
+| SVM | LinearSVC + C: 100 + loss: 'squared_hinge' + dual: False + multiclass: 'ovr' | 95.3% | 85.3% | 84.48% |
 
 Ghi chú: model ML được train trên đặc trưng của chính ảnh mà CNN đã học, nên train acc cao hơn thực tế; chọn siêu tham số theo val, test chỉ dùng một lần cuối.
 Ghi chú: Bộ param của KNN sử dụng với n_neighbors = [1, 3, 5, 7, 9, 11, 13, 15, 17, 31, 51], thời gian dò 22 tổ hợp của n_neighbors và weights cho bộ dữ liệu 40000 ảnh là 42.55s, predict 10000 ảnh test mất 0.39s
-(*) : với weights = distance, mỗi ảnh train điểm gần nhát là chính nó, nên train_accuracy = 100%, thông số này không dùng để đánh giá mô hình
+(*) : với weights = distance, mỗi ảnh train điểm gần nhất là chính nó, nên train_accuracy = 100%, thông số này không dùng để đánh giá mô hình
+Ghi chú: SVM LinearSVC tổng thời gian training : 1.991s, n_iter_: 10
 
 ## Hướng tiếp theo
 
-- SVM, Decision Tree, Random Forest, Gradient Boosting trên cùng `features.npz`; mỗi model một nhánh git và một pull request.
+- SVM với kernel rbf, Decision Tree, Random Forest, Gradient Boosting trên cùng `features.npz`; mỗi model một nhánh git và một pull request.
+- SVM linear đã hoàn thành
