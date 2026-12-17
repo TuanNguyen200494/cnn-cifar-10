@@ -103,7 +103,7 @@ Chi tiết từng epoch: `experiments/history_*.csv`.
 |---|---|---|---|---|
 | Logistic Regression | StandardScaler + LR, alpha = 1 (chọn theo val) | 92.8% | 85.5% | 84.8% |
 | KNN | n_neighbor:31 + weights:distance + n_job = -1 (chọn theo val) | 100%(*) | 83.8% | 83.15% |
-| SVM | LinearSVC + C: 100 + loss: 'squared_hinge' + dual: False + multiclass: 'ovr' | 95.3% | 85.3% | 84.48% |
+| SVM | LinearSVC + C: 100 + loss: 'squared_hinge' + dual: False + multiclass: 'ovr' | 92.29% | 85.3% | 84.48% |
 | SVM | rbf + C: 10 + gamma: 0.001 | Không đo | 85.53% | 84.81% |
 
 Ghi chú: model ML được train trên đặc trưng của chính ảnh mà CNN đã học, nên train acc cao hơn thực tế; chọn siêu tham số theo val, test chỉ dùng một lần cuối.
