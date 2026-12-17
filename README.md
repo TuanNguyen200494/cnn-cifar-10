@@ -23,19 +23,19 @@ cnn-cifar-10/
 ├── outputs/         # trọng số model .pth, model ML .joblib (không đưa lên git)
 ├── experiments/     # lịch sử training mỗi phiên bản: epoch, train_loss, val_loss, val_acc
 ├── scripts/         # các test script
-│   └──testtime_ml_svmrbf.py  # Kiểm tra thời gian training và predict ứng với từng size data
+│   └── testtime_ml_svmrbf.py  # Kiểm tra thời gian training và predict ứng với từng size data
 ├── src/
 │   ├── config.py           # hằng số dùng chung: SEED, đường dẫn, BATCH_SIZE, LR, EPOCHS, PATIENCE
 │   ├── data.py             # get_dataloadersV2: chia train/val 80/20 theo SEED, augmentation cho train
 │   ├── model.py            # CifarCnn: khối features (Conv-BN-ReLU-MaxPool x3) + classifier
-│   └──engine.py            # train_one_epoch, evaluate_loader (accuracy, loss, confusion matrix, precision/recall/F1)
-│   └──train.py             # vòng training, early stopping theo val_loss, lưu trọng số tốt nhất, chạy test 1 lần
+│   ├── engine.py            # train_one_epoch, evaluate_loader (accuracy, loss, confusion matrix, precision/recall/F1)
+│   ├── train.py             # vòng training, early stopping theo val_loss, lưu trọng số tốt nhất, chạy test 1 lần
 │   ├── evaluate.py         # nạp trọng số đã lưu và đánh giá
 │   ├── extract_feature.py  # lấy đầu ra lớp Linear(·,128)+ReLU của CNN, lưu features.npz
 │   ├── ml_logistic.py      # StandardScaler + LogisticRegression, chọn alpha theo val
 │   ├── ml_knn.py           # chọn n_neighbors và weights theo val
 │   ├── ml_svm_linear.py    # loss="squared_hinge", dual=False, multi_class='ovr', chọn C theo val
-│   └── ml_svm_rbf.py       # kernel='rbf', chọn C và gamma theo val
+│   ├── ml_svm_rbf.py       # kernel='rbf', chọn C và gamma theo val
 └── requirements.txt
 ```
 
